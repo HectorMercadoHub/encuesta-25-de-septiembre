@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuesta: Conocimiento de IA en Contabilidad y Administración</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            display: flex;
+            min-height: 600px;
+        }
+        
+        .survey-section {
+            flex: 1;
+            padding: 30px;
+            border-right: 2px solid #ecf0f1;
+        }
+        
+        .results-section {
+            flex: 1;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .question h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .option:hover {
+            background: #e3f2fd;
+            border-color: #2196f3;
+        }
+        
+        .option input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+        }
+        
+        .results-title {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.5em;
+        }
+        
+        .chart-container {
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        .stat-label {
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .survey-section {
+                border-right: none;
+                border-bottom: 2px solid #ecf0f1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 Encuesta: IA en Contabilidad y Administración</h1>
+            <p>Evaluemos tu nivel de conocimiento sobre Inteligencia Artificial aplicada a tu área profesional</p>
+        </div>
+        
+        <div class="content">
+            <div class="survey-section">
+                <form id="surveyForm">
+                    <div class="question">
+                        <h3>1. ¿Qué tan familiarizado estás con el término "Inteligencia Artificial"?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q1" value="Muy familiarizado">
+                                <span>Muy familiarizado - Conozco bien el concepto</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="Algo familiarizado">
+                                <span>Algo familiarizado - He escuchado del tema</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="Poco familiarizado">
+                                <span>Poco familiarizado - Solo conceptos básicos</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="Nada familiarizado">
+                                <span>Nada familiarizado - Es nuevo para mí</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>2. ¿Has utilizado alguna herramienta de IA en tu trabajo contable/administrativo?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q2" value="Sí, regularmente">
+                                <span>Sí, las uso regularmente</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="Sí, ocasionalmente">
+                                <span>Sí, las he usado ocasionalmente</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="Solo he probado">
+                                <span>Solo he probado algunas</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="Nunca">
+                                <span>Nunca he usado ninguna</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>3. ¿Conoces herramientas como ChatGPT, Claude o Gemini?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q3" value="Las uso frecuentemente">
+                                <span>Las conozco y uso frecuentemente</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="Las conozco pero uso poco">
+                                <span>Las conozco pero las uso poco</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="Solo he escuchado de ellas">
+                                <span>Solo he escuchado de ellas</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="No las conozco">
+                                <span>No las conozco</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>4. ¿Crees que la IA puede automatizar procesos contables repetitivos?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q4" value="Definitivamente sí">
+                                <span>Definitivamente sí</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="Probablemente sí">
+                                <span>Probablemente sí</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="No estoy seguro">
+                                <span>No estoy seguro</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="Probablemente no">
+                                <span>Probablemente no</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>5. ¿Qué tan preocupado estás de que la IA reemplace tu trabajo?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q5" value="Muy preocupado">
+                                <span>Muy preocupado</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="Algo preocupado">
+                                <span>Algo preocupado</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="Poco preocupado">
+                                <span>Poco preocupado</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="Nada preocupado">
+                                <span>Nada preocupado</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>6. ¿En cuál área crees que la IA sería más útil en contabilidad?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q6" value="Procesamiento de facturas">
+                                <span>Procesamiento automático de facturas</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q6" value="Análisis financiero">
+                                <span>Análisis financiero y reportes</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q6" value="Detección de errores">
+                                <span>Detección de errores y fraudes</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q6" value="Todas las anteriores">
+                                <span>Todas las anteriores</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>7. ¿Has recibido capacitación formal sobre IA en tu empresa?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q7" value="Sí, capacitación completa">
+                                <span>Sí, capacitación completa</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q7" value="Sí, capacitación básica">
+                                <span>Sí, capacitación básica</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q7" value="Solo información general">
+                                <span>Solo información general</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q7" value="No, ninguna">
+                                <span>No, ninguna capacitación</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>8. ¿Qué tan dispuesto estás a aprender sobre IA aplicada a tu trabajo?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q8" value="Muy dispuesto">
+                                <span>Muy dispuesto - Me emociona aprender</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q8" value="Dispuesto">
+                                <span>Dispuesto - Veo el beneficio</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q8" value="Neutral">
+                                <span>Neutral - Si es necesario</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q8" value="Poco dispuesto">
+                                <span>Poco dispuesto - Prefiero métodos tradicionales</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>9. ¿Tu empresa actual utiliza algún software con funciones de IA?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q9" value="Sí, varios sistemas">
+                                <span>Sí, varios sistemas con IA</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q9" value="Sí, algunos sistemas">
+                                <span>Sí, algunos sistemas</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q9" value="No estoy seguro">
+                                <span>No estoy seguro</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q9" value="No, ninguno">
+                                <span>No, ningún sistema con IA</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <h3>10. ¿Cuál es tu principal expectativa de esta charla sobre IA?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q10" value="Aprender herramientas prácticas">
+                                <span>Aprender herramientas prácticas para usar hoy</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q10" value="Entender el impacto futuro">
+                                <span>Entender el impacto futuro en mi profesión</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q10" value="Reducir mis temores">
+                                <span>Reducir mis temores sobre la IA</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q10" value="Conocimiento general">
+                                <span>Obtener conocimiento general del tema</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">📊 Enviar Respuestas</button>
+                </form>
+            </div>
+
+            <div class="results-section">
+                <h2 class="results-title">📈 Resultados en Tiempo Real</h2>
+                
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalResponses">0</div>
+                        <div class="stat-label">Respuestas</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="avgKnowledge">0%</div>
+                        <div class="stat-label">Conocimiento Promedio</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="knowledgeChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="toolsChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="expectationsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos para almacenar respuestas
+        let surveyData = {
+            q1: {},
+            q2: {},
+            q3: {},
+            q4: {},
+            q5: {},
+            q6: {},
+            q7: {},
+            q8: {},
+            q9: {},
+            q10: {}
+        };
+
+        let totalResponses = 0;
+        let charts = {};
+
+        // Inicializar gráficos
+        function initCharts() {
+            // Gráfico de nivel de conocimiento
+            const ctx1 = document.getElementById('knowledgeChart').getContext('2d');
+            charts.knowledge = new Chart(ctx1, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Muy familiarizado', 'Algo familiarizado', 'Poco familiarizado', 'Nada familiarizado'],
+                    datasets: [{
+                        data: [0, 0, 0, 0],
+                        backgroundColor: ['#27ae60', '#f39c12', '#e67e22', '#e74c3c'],
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Nivel de Familiaridad con IA'
+                        },
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+
+            // Gráfico de uso de herramientas
+            const ctx2 = document.getElementById('toolsChart').getContext('2d');
+            charts.tools = new Chart(ctx2, {
+                type: 'bar',
+                data: {
+                    labels: ['Nunca', 'Solo he probado', 'Ocasionalmente', 'Regularmente'],
+                    datasets: [{
+                        label: 'Uso de Herramientas IA',
+                        data: [0, 0, 0, 0],
+                        backgroundColor: ['#e74c3c', '#f39c12', '#3498db', '#27ae60'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Uso de Herramientas de IA en el Trabajo'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Gráfico de expectativas
+            const ctx3 = document.getElementById('expectationsChart').getContext('2d');
+            charts.expectations = new Chart(ctx3, {
+                type: 'horizontalBar',
+                data: {
+                    labels: ['Herramientas prácticas', 'Impacto futuro', 'Reducir temores', 'Conocimiento general'],
+                    datasets: [{
+                        label: 'Expectativas de la Charla',
+                        data: [0, 0, 0, 0],
+                        backgroundColor: ['#9b59b6', '#3498db', '#e67e22', '#1abc9c'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Expectativas de la Charla'
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Actualizar gráficos
+        function updateCharts() {
+            // Actualizar gráfico de conocimiento (pregunta 1)
+            const q1Data = [
+                surveyData.q1['Muy familiarizado'] || 0,
+                surveyData.q1['Algo familiarizado'] || 0,
+                surveyData.q1['Poco familiarizado'] || 0,
+                surveyData.q1['Nada familiarizado'] || 0
+            ];
+            charts.knowledge.data.datasets[0].data = q1Data;
+            charts.knowledge.update();
+
+            // Actualizar gráfico de herramientas (pregunta 2)
+            const q2Data = [
+                surveyData.q2['Nunca'] || 0,
+                surveyData.q2['Solo he probado'] || 0,
+                surveyData.q2['Sí, ocasionalmente'] || 0,
+                surveyData.q2['Sí, regularmente'] || 0
+            ];
+            charts.tools.data.datasets[0].data = q2Data;
+            charts.tools.update();
+
+            // Actualizar gráfico de expectativas (pregunta 10)
+            const q10Data = [
+                surveyData.q10['Aprender herramientas prácticas'] || 0,
+                surveyData.q10['Entender el impacto futuro'] || 0,
+                surveyData.q10['Reducir mis temores'] || 0,
+                surveyData.q10['Conocimiento general'] || 0
+            ];
+            charts.expectations.data.datasets[0].data = q10Data;
+            charts.expectations.update();
+
+            // Actualizar estadísticas
+            document.getElementById('totalResponses').textContent = totalResponses;
+            
+            // Calcular conocimiento promedio
+            const knowledgeScores = {
+                'Muy familiarizado': 100,
+                'Algo familiarizado': 75,
+                'Poco familiarizado': 50,
+                'Nada familiarizado': 25
+            };
+            
+            let totalScore = 0;
+            let totalQ1Responses = 0;
+            
+            for (let answer in surveyData.q1) {
+                totalScore += (surveyData.q1[answer] * knowledgeScores[answer]);
+                totalQ1Responses += surveyData.q1[answer];
+            }
+            
+            const avgKnowledge = totalQ1Responses > 0 ? Math.round(totalScore / totalQ1Responses) : 0;
+            document.getElementById('avgKnowledge').textContent = avgKnowledge + '%';
+        }
+
+        // Manejar envío del formulario
+        document.getElementById('surveyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            let isComplete = true;
+            
+            // Verificar que todas las preguntas estén respondidas
+            for (let i = 1; i <= 10; i++) {
+                if (!formData.get(`q${i}`)) {
+                    isComplete = false;
+                    break;
+                }
+            }
+            
+            if (!isComplete) {
+                alert('Por favor responde todas las preguntas antes de enviar.');
+                return;
+            }
+            
+            // Procesar respuestas
+            for (let i = 1; i <= 10; i++) {
+                const answer = formData.get(`q${i}`);
+                if (!surveyData[`q${i}`][answer]) {
+                    surveyData[`q${i}`][answer] = 0;
+                }
+                surveyData[`q${i}`][answer]++;
+            }
+            
+            totalResponses++;
+            updateCharts();
+            
+            // Limpiar formulario
+            this.reset();
+            
+            // Mostrar mensaje de confirmación
+            alert('¡Gracias por participar! Tus respuestas han sido registradas.');
+        });
+
+        // Inicializar cuando la página carga
+        window.addEventListener('load', function() {
+            initCharts();
+        });
+    </script>
+</body>
+</html>
